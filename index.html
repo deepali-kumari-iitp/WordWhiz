@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WordWhiz - Vocabulary Learning App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <!-- Fixed Back Button -->
+    <a href="#" class="back-button hidden" id="backBtn" onclick="goHome()">
+        <i class="fas fa-arrow-left"></i>
+        Dashboard
+    </a>
+
+    <div class="container">
+        <!-- Home Dashboard -->
+        <section id="home" class="screen active">
+            <div class="home-dashboard">
+                <div class="glass-card">
+                    <h1 class="daily-message">Your 5 new words are ready! ✨</h1>
+                    <div class="action-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showScreen('flashcards')">
+                            <i class="fas fa-cards"></i> Start Flashcards
+                        </a>
+                        <a href="#" class="btn btn-primary" onclick="showScreen('quiz')">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </a>
+                        <a href="#" class="btn btn-secondary" onclick="showScreen('progress')">
+                            <i class="fas fa-chart-line"></i> View Progress
+                        </a>
+                        <a href="#" class="btn btn-secondary" onclick="showScreen('today-words')">
+                            <i class="fas fa-list"></i> Today's Words
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Words -->
+        <section id="today-words" class="screen">
+            <h2 class="screen-title">Today's Words</h2>
+            <div class="glass-card">
+                <div class="words-list" id="wordsList"></div>
+            </div>
+        </section>
+
+        <!-- Flashcards -->
+        <section id="flashcards" class="screen">
+            <h2 class="screen-title">Flashcard Mode</h2>
+            <div class="flashcard-container">
+                <div id="flashcard" class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-title" id="flash-front">Word</div>
+                            <div class="flashcard-content" id="flash-meaning-front"></div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-title" id="flash-back"></div>
+                            <div class="flashcard-content" id="flash-example"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-indicator" id="flash-progress">1 / 5</div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem">
+                    <button class="btn btn-secondary" onclick="prevCard()" style="flex: 1">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" onclick="nextCard()" style="flex: 1">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section id="quiz" class="screen">
+            <h2 class="screen-title">Quiz Time!</h2>
+            <div class="glass-card">
+                <div id="quiz-question" class="flashcard-title"></div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div id="quiz-score" style="margin-top: 2rem; text-align: center"></div>
+                <button class="btn btn-primary" onclick="nextQuiz()" id="next-quiz-btn"
+                    style="display: none; margin-top: 1rem">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section id="progress" class="screen">
+            <h2 class="screen-title">Your Progress</h2>
+            <div class="glass-card">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-words">127</div>
+                        <div>Total Words</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="today-words">5</div>
+                        <div>Today's Words</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="quiz-accuracy">92%</div>
+                        <div>Quiz Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="streak">7</div>
+                        <div>Day Streak</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="#" class="nav-item active" onclick="showScreen('home'); updateNav('home')">
+            <i class="nav-icon fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showScreen('flashcards'); updateNav('flashcards')">
+            <i class="nav-icon fas fa-cards"></i>
+            <span>Cards</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showScreen('quiz'); updateNav('quiz')">
+            <i class="nav-icon fas fa-question-circle"></i>
+            <span>Quiz</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showScreen('progress'); updateNav('progress')">
+            <i class="nav-icon fas fa-chart-line"></i>
+            <span>Progress</span>
+        </a>
+    </nav>
+
+    <script src="js\main.js"></script>
+</body>
+
+</html>
