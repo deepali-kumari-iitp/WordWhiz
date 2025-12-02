@@ -100,7 +100,7 @@ WORDWHIZ
 │   └── style.css
 │
 ├── js
-│   └── app.js
+│   └── main.js
 │
 └── index.html
 🚀 How to Run Locally
@@ -113,7 +113,7 @@ Add audio pronunciation
 
 Add spaced-repetition mode
 
-Add user login (optional)
+Add user login 
 
 Add weekly and monthly charts
 
