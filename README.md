@@ -5,7 +5,7 @@ It features flashcards, quizzes, daily words, progress tracking, and a clean pas
 
 🌐 Live Demo
 
-👉 
+👉 https://deepali-kumari-iitp.github.io/WordWhiz/
 
 
 ✨ Features
@@ -52,16 +52,28 @@ Gradient pastel backgrounds
 Glassmorphism cards
 
 🖼️ Screenshots
+
 📌 Dashboard
+
 <img src="assets/screenshots/dashboard-view.png" width="800">
+
 📌 Flashcard Mode
+
 <img src="assets/screenshots/flashcard-mode.png" width="800">
+
 📌 Quiz Mode
+
 <img src="assets/screenshots/quiz-mode.png" width="800">
+
 📌 Progress Dashboard
+
 <img src="assets/screenshots/progress-dashboard.png" width="800">
+
 📌 Today’s Words
+
 <img src="assets/screenshots/todays-words.png" width="800">
+
+
 🛠️ Tech Stack
 
 HTML5
